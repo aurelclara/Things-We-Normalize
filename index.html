@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Things We Normalize</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-soft: #f9d5e5;
+    --pink-blush: #f4b8cc;
+    --pink-rose: #e8a0b8;
+    --pink-deep: #d47fa6;
+    --cream: #fdf6f0;
+    --peach: #fce4d6;
+    --lavender: #e8d5f5;
+    --white: #fffcfa;
+    --text-dark: #3d2634;
+    --text-mid: #7a4a62;
+    --text-light: #b08090;
+    --health: 100;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    transition: filter 0.8s ease;
+  }
+
+  body.degraded { filter: saturate(0.7) brightness(0.97); }
+  body.healthy { filter: saturate(1.1) brightness(1.01); }
+
+  /* LOADING SCREEN */
+  #loading {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(135deg, #fce4d6, #f9d5e5, #e8d5f5);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease;
+  }
+
+  #loading .load-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--text-dark);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+    letter-spacing: -0.02em;
+  }
+
+  #loading .load-dots {
+    display: flex; gap: 8px; margin-top: 24px;
+  }
+
+  #loading .load-dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--pink-rose);
+    animation: dotPulse 1.2s ease infinite;
+  }
+
+  #loading .load-dots span:nth-child(2) { animation-delay: 0.2s; }
+  #loading .load-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dotPulse {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FLOATING BLOBS */
+  .blob-container {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); opacity: 0.35;
+    animation: blobFloat 12s ease-in-out infinite;
+  }
+
+  .blob-1 { width: 400px; height: 400px; background: radial-gradient(circle, #f9d5e5, #fce4d6); top: -10%; left: -10%; animation-delay: 0s; }
+  .blob-2 { width: 300px; height: 300px; background: radial-gradient(circle, #e8d5f5, #f4b8cc); top: 30%; right: -5%; animation-delay: -4s; }
+  .blob-3 { width: 350px; height: 350px; background: radial-gradient(circle, #fce4d6, #f9d5e5); bottom: 10%; left: 20%; animation-delay: -8s; }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.05); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+  }
+
+  /* PARTICLES */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--pink-blush); opacity: 0;
+    animation: particleFloat 8s ease-in-out infinite;
+  }
+
+  @keyframes particleFloat {
+    0% { opacity: 0; transform: translateY(100vh) scale(0); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-20px) scale(1); }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 80px 24px;
+  }
+
+  /* HERO */
+  #hero {
+    background: transparent;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--pink-deep);
+    margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 0.7s ease 0.8s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1; letter-spacing: -0.03em;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.9s ease 1s forwards;
+  }
+
+  .hero-title em { font-style: italic; color: var(--pink-deep); }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic; font-weight: 300;
+    color: var(--text-mid);
+    max-width: 480px; margin: 0 auto 48px;
+    opacity: 0; animation: fadeUp 0.9s ease 1.2s forwards;
+    line-height: 1.6;
+  }
+
+  .btn-start {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 42px;
+    background: linear-gradient(135deg, var(--pink-blush), var(--pink-rose));
+    color: var(--white); font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em;
+    border: none; border-radius: 100px; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(228,160,184,0.4);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0; animation: fadeUp 0.9s ease 1.5s forwards;
+    text-decoration: none;
+  }
+
+  .btn-start:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 16px 48px rgba(228,160,184,0.5);
+  }
+
+  .btn-start svg { transition: transform 0.3s ease; }
+  .btn-start:hover svg { transform: translateX(4px); }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, transparent, var(--pink-rose), transparent);
+    margin: 0 auto 48px;
+  }
+
+  /* STORY SECTIONS */
+  .story-section {
+    background: transparent;
+    padding: 100px 24px;
+  }
+
+  .story-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+
+  .story-inner.reverse { direction: rtl; }
+  .story-inner.reverse > * { direction: ltr; }
+
+  .story-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--pink-deep);
+    margin-bottom: 12px; display: block;
+  }
+
+  .story-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.15; color: var(--text-dark);
+    margin-bottom: 20px; letter-spacing: -0.02em;
+  }
+
+  .story-desc {
+    font-size: 0.95rem; color: var(--text-mid);
+    line-height: 1.7; margin-bottom: 28px;
+  }
+
+  .story-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--pink-deep); font-weight: 400;
+    line-height: 1.5;
+    padding: 16px 20px;
+    background: rgba(249,213,229,0.4);
+    border-left: 3px solid var(--pink-blush);
+    border-radius: 0 12px 12px 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .story-message.visible { opacity: 1; }
+
+  /* INTERACTIVE CANVAS AREAS */
+  .canvas-area {
+    background: rgba(255,252,250,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(249,213,229,0.5);
+    border-radius: 24px;
+    box-shadow: 0 8px 40px rgba(228,160,184,0.15);
+    padding: 32px;
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+  }
+
+  /* SCENE 1: PARK */
+  .park-scene {
+    width: 100%; height: 220px;
+    background: linear-gradient(to bottom, #fce4d6 0%, #c8e6c9 40%, #a5d6a7 100%);
+    border-radius: 16px;
+    position: relative; overflow: hidden;
+    transition: filter 1s ease;
+  }
+
+  .park-ground {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 60%; background: linear-gradient(to bottom, #c8e6c9, #81c784);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .flower { position: absolute; font-size: 20px; transition: all 0.5s ease; cursor: default; }
+  .trash-item { position: absolute; font-size: 16px; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+  .trash-item.show { opacity: 1; }
+
+  .park-btn {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #f9d5e5, #f4b8cc);
+    border: none; border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    font-weight: 500; color: var(--text-dark);
+    box-shadow: 0 4px 16px rgba(228,160,184,0.3);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .park-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(228,160,184,0.4); }
+  .park-btn:active { transform: scale(0.97); }
+
+  /* SCENE 2: CLASSROOM */
+  .classroom-scene {
+    width: 100%; padding: 20px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+
+  .seat {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, #f9d5e5, #f4b8cc);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: all 0.5s ease;
+    box-shadow: 0 2px 8px rgba(228,160,184,0.2);
+  }
+
+  .seat.empty {
+    background: rgba(249,213,229,0.2);
+    box-shadow: inset 0 0 0 1px rgba(249,213,229,0.5);
+    font-size: 0;
+  }
+
+  /* SCENE 3: CHAT BUBBLES */
+  .chat-scene {
+    width: 100%; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+    max-height: 220px; overflow: hidden;
+  }
+
+  .chat-bubble {
+    padding: 10px 16px;
+    border-radius: 18px;
+    font-size: 0.82rem;
+    max-width: 80%;
+    line-height: 1.5;
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  .bubble-right {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #f4b8cc, #e8a0b8);
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble-left {
+    align-self: flex-start;
+    background: rgba(255,252,250,0.9);
+    color: var(--text-mid);
+    border: 1px solid rgba(249,213,229,0.6);
+    border-bottom-left-radius: 4px;
+  }
+
+  .character {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-size: 32px;
+    transition: all 0.8s ease;
+    align-self: flex-end;
+  }
+
+  .char-name { font-size: 0.7rem; color: var(--text-light); }
+
+  /* SCENE 4: SOCIAL MEDIA */
+  .social-scene {
+    width: 100%; padding: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .post-card {
+    background: rgba(255,252,250,0.9);
+    border: 1px solid rgba(249,213,229,0.5);
+    border-radius: 14px; padding: 12px 16px;
+    font-size: 0.8rem; color: var(--text-mid);
+    transition: all 0.4s ease;
+  }
+
+  .post-card.spreading {
+    border-color: var(--pink-rose);
+    background: rgba(249,213,229,0.3);
+    animation: shake 0.3s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .notif {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--pink-rose); color: white;
+    border-radius: 100px; padding: 4px 10px;
+    font-size: 0.72rem; font-weight: 600;
+    opacity: 0; transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .notif.show { opacity: 1; animation: notifBounce 0.4s ease; }
+
+  @keyframes notifBounce {
+    0% { transform: scale(0.5) translateY(-10px); }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* SCENE 5: QUEUE */
+  .queue-scene {
+    width: 100%; padding: 20px;
+  }
+
+  .queue-row {
+    display: flex; align-items: center; gap: 4px;
+    justify-content: center; margin-bottom: 8px;
+  }
+
+  .person {
+    font-size: 22px; transition: all 0.4s ease;
+    display: inline-block; cursor: default;
+  }
+
+  .person.unhappy { filter: grayscale(0.5); transform: scale(0.9); }
+  .person.angry { animation: angry 0.5s ease infinite alternate; }
+
+  @keyframes angry {
+    from { transform: translateX(-2px) rotate(-3deg); }
+    to { transform: translateX(2px) rotate(3deg); }
+  }
+
+  /* SCENE 6: ROOM */
+  .room-scene {
+    width: 100%; padding: 16px;
+    position: relative;
+  }
+
+  .lights-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .light-item {
+    aspect-ratio: 1;
+    background: rgba(249,213,229,0.3);
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 22px; gap: 4px;
+    cursor: pointer;
+    border: 1px solid rgba(249,213,229,0.4);
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+
+  .light-item.on {
+    background: rgba(252,228,214,0.8);
+    border-color: var(--peach);
+    box-shadow: 0 0 20px rgba(252,200,160,0.4);
+  }
+
+  .light-item span { font-size: 0.65rem; color: var(--text-light); }
+
+  .energy-bar-wrap {
+    background: rgba(249,213,229,0.2);
+    border-radius: 100px; height: 8px; overflow: hidden;
+    border: 1px solid rgba(249,213,229,0.4);
+  }
+
+  .energy-bar {
+    height: 100%;
+    background: linear-gradient(to right, #a5d6a7, #81c784);
+    border-radius: 100px;
+    transition: width 0.6s ease;
+    width: 100%;
+  }
+
+  .energy-bar.low { background: linear-gradient(to right, #f4b8cc, #e8a0b8); }
+
+  .earth-emoji { font-size: 28px; transition: all 0.5s ease; display: inline-block; }
+  .earth-emoji.tired { filter: saturate(0.3) brightness(0.8); transform: rotate(-10deg); }
+
+  /* INTERACTION COUNTER */
+  #vibe-bar {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(255,252,250,0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(249,213,229,0.6);
+    border-radius: 100px;
+    padding: 12px 28px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 8px 32px rgba(228,160,184,0.2);
+    font-size: 0.8rem; color: var(--text-mid);
+    opacity: 0; transition: opacity 0.5s ease;
+  }
+
+  #vibe-bar.visible { opacity: 1; }
+
+  .vibe-flowers { font-size: 14px; transition: all 0.5s ease; }
+  .vibe-text { font-family: 'DM Sans', sans-serif; }
+  .vibe-score {
+    font-weight: 600; color: var(--pink-deep);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+  }
+
+  /* ENDING / REFLECTION */
+  #reflection {
+    background: linear-gradient(160deg, rgba(252,228,214,0.5), rgba(249,213,229,0.4), rgba(232,213,245,0.3));
+    text-align: center;
+  }
+
+  .reflection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .reflection-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic;
+    color: var(--text-mid); margin-bottom: 64px;
+  }
+
+  .values-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px; max-width: 900px; width: 100%; margin-bottom: 64px;
+  }
+
+  .value-card {
+    background: rgba(255,252,250,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(249,213,229,0.5);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: left;
+    box-shadow: 0 4px 24px rgba(228,160,184,0.12);
+    transition: transform 0.3s ease;
+  }
+
+  .value-card:hover { transform: translateY(-4px); }
+
+  .value-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .value-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--text-dark); margin-bottom: 12px;
+  }
+
+  .value-bar-wrap {
+    background: rgba(249,213,229,0.3);
+    border-radius: 100px; height: 6px; overflow: hidden;
+  }
+
+  .value-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--pink-blush), var(--pink-rose));
+    border-radius: 100px;
+    width: 0; transition: width 1.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+
+  .value-pct {
+    font-size: 0.75rem; color: var(--text-light);
+    margin-top: 6px; text-align: right;
+  }
+
+  .final-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-style: italic;
+    color: var(--text-dark);
+    max-width: 620px;
+    line-height: 1.5;
+    padding: 40px;
+    background: rgba(255,252,250,0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(249,213,229,0.5);
+    border-radius: 24px;
+    box-shadow: 0 8px 40px rgba(228,160,184,0.15);
+    position: relative;
+  }
+
+  .final-quote::before {
+    content: '"';
+    font-size: 6rem; color: rgba(228,160,184,0.2);
+    position: absolute; top: -20px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  /* SECTION FADE IN */
+  .fade-in-section {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in-section.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 0.8s ease 2s forwards;
+  }
+
+  .scroll-hint span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); }
+
+  .scroll-arrow {
+    width: 20px; height: 30px;
+    border: 1.5px solid rgba(228,160,184,0.5);
+    border-radius: 100px;
+    position: relative;
+  }
+
+  .scroll-arrow::after {
+    content: '';
+    position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    width: 3px; height: 6px;
+    background: var(--pink-rose);
+    border-radius: 100px;
+    animation: scrollBounce 1.5s ease infinite;
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+    50% { transform: translateX(-50%) translateY(6px); opacity: 1; }
+  }
+
+  /* CHAPTER NAV */
+  .chapter-nav {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .chapter-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-blush), var(--pink-rose));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600; color: white;
+    flex-shrink: 0;
+  }
+
+  .chapter-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--pink-blush), transparent);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .story-inner { grid-template-columns: 1fr; gap: 32px; }
+    .story-inner.reverse { direction: ltr; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 420px) {
+    .values-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="load-title">Things We Normalize</div>
+  <div class="load-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- BLOBS -->
+<div class="blob-container">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- VIBE BAR -->
+<div id="vibe-bar">
+  <span class="vibe-flowers">🌸🌸🌸</span>
+  <span class="vibe-text">Awareness Score</span>
+  <span class="vibe-score" id="vibe-score">+0</span>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-eyebrow">A Social Awareness Experience</div>
+  <h1 class="hero-title">Things We <em>Normalize</em></h1>
+  <p class="hero-sub">Small actions become habits. Habits shape society.</p>
+  <a href="#section-1" class="btn-start">
+    Start Exploring
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    <span>scroll to explore</span>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 1: PARK ═══════════════ -->
+<section id="section-1" class="story-section fade-in-section">
+  <div class="story-inner">
+    <div class="story-content">
+      <div class="chapter-nav">
+        <div class="chapter-num">01</div>
+        <div class="chapter-line"></div>
+      </div>
+      <span class="story-label">Lingkungan</span>
+      <h2 class="story-title">"Cuma Buang<br>Sampah Sekali"</h2>
+      <p class="story-desc">Kita sering berpikir, <em>"Hanya sekali, tidak masalah."</em> Tapi jutaan orang berpikir hal yang sama. Kebiasaan kecil yang tampak sepele bisa mengubah tempat yang indah menjadi sesuatu yang menyedihkan.</p>
+      <div class="story-message" id="msg-1">✦ One small habit spreads quickly.</div>
+    </div>
+    <div class="canvas-area" id="park-canvas">
+      <div class="park-scene" id="park-scene">
+        <div class="park-ground"></div>
+        <div class="flower" style="bottom: 55%; left: 15%;" data-original="bottom:55%;left:15%">🌸</div>
+        <div class="flower" style="bottom: 60%; left: 35%;" data-original="">🌺</div>
+        <div class="flower" style="bottom: 58%; left: 55%;" data-original="">🌷</div>
+        <div class="flower" style="bottom: 65%; left: 75%;" data-original="">🌸</div>
+        <div class="flower" style="bottom: 52%; left: 25%;" data-original="">🌼</div>
+        <div class="flower" style="bottom: 62%; left: 65%;" data-original="">🌺</div>
+        <div class="trash-item" style="bottom: 55%; left: 20%" id="t1">🗑️</div>
+        <div class="trash-item" style="bottom: 58%; left: 45%" id="t2">🥤</div>
+        <div class="trash-item" style="bottom: 52%; left: 65%" id="t3">🧃</div>
+        <div class="trash-item" style="bottom: 56%; left: 80%" id="t4">📦</div>
+      </div>
+      <button class="park-btn" id="trash-btn" onclick="throwTrash()">🗑️ Buang Sampah</button>
+      <button class="park-btn" id="clean-btn" onclick="cleanPark()" style="display:none; background: linear-gradient(135deg, #c8e6c9, #a5d6a7); color: #2e7d32;">🌿 Bersihkan Taman</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 2: CLASSROOM ═══════════════ -->
+<section id="section-2" class="story-section fade-in-section">
+  <div class="story-inner reverse">
+    <div class="story-content">
+      <div class="chapter-nav">
+        <div class="chapter-num">02</div>
+        <div class="chapter-line"></div>
+      </div>
+      <span class="story-label">Integritas</span>
+      <h2 class="story-title">"Cuma Titip<br>Absen"</h2>
+      <p class="story-desc">Satu ketidakjujuran kecil terasa tidak berbahaya. Tapi ketika semua orang melakukannya, kelas menjadi ruang tanpa makna — sebuah ritual kosong yang membudaya.</p>
+      <div class="story-message" id="msg-2">✦ Small dishonesty becomes culture.</div>
+    </div>
+    <div class="canvas-area" id="class-canvas">
+      <div class="classroom-scene" id="classroom-scene">
+        <!-- Seats generated by JS -->
+      </div>
+      <button class="park-btn" id="absent-btn" onclick="titipAbsen()">📋 Titip Absen Teman</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 3: CHAT ═══════════════ -->
+<section id="section-3" class="story-section fade-in-section">
+  <div class="story-inner">
+    <div class="story-content">
+      <div class="chapter-nav">
+        <div class="chapter-num">03</div>
+        <div class="chapter-line"></div>
+      </div>
+      <span class="story-label">Empati</span>
+      <h2 class="story-title">"Cuma Ikut<br>Ketawa"</h2>
+      <p class="story-desc">Menertawakan seseorang bersama-sama terasa seperti hal biasa. Tapi bagi mereka yang menjadi bahan tawa, setiap tawa itu terasa seperti dinding yang semakin tinggi.</p>
+      <div class="story-message" id="msg-3">✦ Sometimes silence hurts too.</div>
+    </div>
+    <div class="canvas-area" id="chat-canvas">
+      <div class="chat-scene" id="chat-scene">
+        <div class="chat-bubble bubble-left">Hahaha lucu banget sih dia 😂</div>
+        <div class="chat-bubble bubble-right">Iya haha, aneh emang</div>
+        <div class="character" id="lonely-char">
+          <span>🙂</span>
+          <span class="char-name">Maya</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center">
+        <button class="park-btn" onclick="ikutTertawa()" style="background: linear-gradient(135deg, #f4b8cc, #e8a0b8); color:white">😂 Ikut Tertawa</button>
+        <button class="park-btn" onclick="belaKawan()" style="background: linear-gradient(135deg, #c8e6c9, #a5d6a7); color:#2e7d32">🤝 Bela Kawanmu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 4: SOCIAL MEDIA ═══════════════ -->
+<section id="section-4" class="story-section fade-in-section">
+  <div class="story-inner reverse">
+    <div class="story-content">
+      <div class="chapter-nav">
+        <div class="chapter-num">04</div>
+        <div class="chapter-line"></div>
+      </div>
+      <span class="story-label">Informasi</span>
+      <h2 class="story-title">"Cuma Share<br>Ulang"</h2>
+      <p class="story-desc">Satu klik share yang tidak terverifikasi bisa menyebar ribuan kali. Informasi palsu tidak butuh waktu lama untuk menjadi "kebenaran" di kepala banyak orang.</p>
+      <div class="story-message" id="msg-4">✦ Not everything viral is true.</div>
+    </div>
+    <div class="canvas-area" id="social-canvas">
+      <div class="notif" id="notif-badge">🔔 viral!</div>
+      <div class="social-scene" id="social-scene">
+        <div class="post-card" id="original-post">
+          📰 <strong>BREAKING:</strong> "Berita mengejutkan yang belum terverifikasi — tapi banyak yang langsung share!"
+          <div style="margin-top:6px; color:var(--pink-rose); font-size:0.72rem">⚠️ Sumber tidak jelas</div>
+        </div>
+      </div>
+      <button class="park-btn" id="share-btn" onclick="shareBerita()">📤 Share Sekarang!</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 5: QUEUE ═══════════════ -->
+<section id="section-5" class="story-section fade-in-section">
+  <div class="story-inner">
+    <div class="story-content">
+      <div class="chapter-nav">
+        <div class="chapter-num">05</div>
+        <div class="chapter-line"></div>
+      </div>
+      <span class="story-label">Respek</span>
+      <h2 class="story-title">"Cuma Menyerobot<br>Antrean"</h2>
+      <p class="story-desc">Merasa waktu kita lebih berharga dari orang lain adalah kebiasaan yang merusak keadilan sosial. Setiap orang di antrian itu juga punya urusan penting.</p>
+      <div class="story-message" id="msg-5">✦ Respect starts from small actions.</div>
+    </div>
+    <div class="canvas-area" id="queue-canvas">
+      <div class="queue-scene" id="queue-scene">
+        <div style="text-align:center; margin-bottom:12px; font-size:0.8rem; color:var(--text-light)">🏪 Kasir</div>
+        <div class="queue-row" id="queue-row">
+          <span class="person" id="p0">🧑</span>
+          <span class="person" id="p1">👩</span>
+          <span class="person" id="p2">🧔</span>
+          <span class="person" id="p3">👧</span>
+          <span class="person" id="p4">🧓</span>
+        </div>
+        <div style="text-align:center; margin-top:8px; font-size:0.7rem; color:var(--text-light)">← antrian menuju kasir</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center">
+        <button class="park-btn" onclick="serobot()" style="background: linear-gradient(135deg, #f4b8cc, #e8a0b8); color:white">🏃 Serobot Antrean!</button>
+        <button class="park-btn" onclick="antrianBareng()" style="background: linear-gradient(135deg, #c8e6c9, #a5d6a7); color:#2e7d32">🙏 Antri dengan Sabar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 6: ROOM ═══════════════ -->
+<section id="section-6" class="story-section fade-in-section">
+  <div class="story-inner reverse">
+    <div class="story-content">
+      <div class="chapter-nav">
+        <div class="chapter-num">06</div>
+        <div class="chapter-line"></div>
+      </div>
+      <span class="story-label">Tanggung Jawab</span>
+      <h2 class="story-title">"Cuma Boros<br>Listrik"</h2>
+      <p class="story-desc">Kenyamanan adalah hak kita, tapi juga tanggung jawab. Setiap kilowatt yang kita buang adalah beban yang dipikul bumi dan generasi yang akan datang.</p>
+      <div class="story-message" id="msg-6">✦ Comfort also needs responsibility.</div>
+    </div>
+    <div class="canvas-area" id="room-canvas">
+      <div class="room-scene">
+        <div class="lights-grid" id="lights-grid">
+          <div class="light-item" onclick="toggleLight(0)"><span id="li0">💡</span><span>Lampu</span></div>
+          <div class="light-item" onclick="toggleLight(1)"><span id="li1">🖥️</span><span>Layar</span></div>
+          <div class="light-item" onclick="toggleLight(2)"><span id="li2">❄️</span><span>AC</span></div>
+          <div class="light-item" onclick="toggleLight(3)"><span id="li3">📺</span><span>TV</span></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px">
+          <span style="font-size:0.72rem; color:var(--text-light)">Energy</span>
+          <div class="energy-bar-wrap" style="flex:1">
+            <div class="energy-bar" id="energy-bar" style="width:100%"></div>
+          </div>
+          <div class="earth-emoji" id="earth-emoji">🌍</div>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-light); text-align:center">Klik perangkat untuk menyalakan/mematikan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ REFLECTION ═══════════════ -->
+<section id="reflection" class="fade-in-section">
+  <div class="section-divider"></div>
+  <h2 class="reflection-title">Refleksi Kita</h2>
+  <p class="reflection-sub">What we choose, every single day.</p>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🌿</div>
+      <div class="value-name">Awareness</div>
+      <div class="value-bar-wrap"><div class="value-bar" data-width="88"></div></div>
+      <div class="value-pct">Sadar akan dampak kecil</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <div class="value-name">Responsibility</div>
+      <div class="value-bar-wrap"><div class="value-bar" data-width="75"></div></div>
+      <div class="value-pct">Bertanggung jawab atas pilihan</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">💗</div>
+      <div class="value-name">Empathy</div>
+      <div class="value-bar-wrap"><div class="value-bar" data-width="92"></div></div>
+      <div class="value-pct">Merasakan posisi orang lain</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌸</div>
+      <div class="value-name">Respect</div>
+      <div class="value-bar-wrap"><div class="value-bar" data-width="80"></div></div>
+      <div class="value-pct">Menghargai sesama & alam</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌍</div>
+      <div class="value-name">Social Impact</div>
+      <div class="value-bar-wrap"><div class="value-bar" data-width="95"></div></div>
+      <div class="value-pct">Dampak nyata bagi masyarakat</div>
+    </div>
+  </div>
+
+  <div class="final-quote">
+    What we normalize today shapes the society of tomorrow.
+  </div>
+
+  <div style="margin-top: 48px; text-align:center">
+    <p style="font-size:0.8rem; color:var(--text-light); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px">Mulai dari diri sendiri</p>
+    <button class="btn-start" onclick="resetAll()" style="opacity:1; animation:none">
+      🌸 Explore Again
+    </button>
+  </div>
+</section>
+
+<script>
+// ─── STATE ───────────────────────────────────────
+let score = 0;
+let trashCount = 0;
+let absenCount = 0;
+let shareCount = 0;
+let lightsOn = [false, false, false, false];
+let interacted = false;
+
+// ─── LOADING ──────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading').style.opacity = '0';
+    setTimeout(() => document.getElementById('loading').style.display = 'none', 800);
+  }, 1800);
+});
+
+// ─── PARTICLES ────────────────────────────────────
+function spawnParticles(count = 12) {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 3;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-delay:${Math.random()*8}s;
+      animation-duration:${Math.random()*6+6}s;
+      opacity:0;
+      background: hsl(${330 + Math.random()*40}, 70%, ${80+Math.random()*15}%);
+    `;
+    container.appendChild(p);
+  }
+}
+spawnParticles(20);
+
+// ─── SCROLL REVEAL ────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Trigger value bars when reflection is visible
+      if (entry.target.id === 'reflection') {
+        setTimeout(() => animateValueBars(), 400);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+
+// ─── VIBE BAR ─────────────────────────────────────
+function showVibeBar() {
+  if (!interacted) {
+    interacted = true;
+    document.getElementById('vibe-bar').classList.add('visible');
+  }
+}
+
+function updateScore(delta, positive = false) {
+  showVibeBar();
+  score += delta;
+  const el = document.getElementById('vibe-score');
+  el.textContent = (score >= 0 ? '+' : '') + score;
+  el.style.color = score >= 0 ? 'var(--pink-deep)' : '#c0707a';
+
+  const flowers = document.querySelector('.vibe-flowers');
+  if (score >= 5) flowers.textContent = '🌸🌺🌷🌼🌻';
+  else if (score >= 2) flowers.textContent = '🌸🌺🌷';
+  else if (score >= 0) flowers.textContent = '🌸🌸';
+  else if (score >= -3) flowers.textContent = '🥀';
+  else flowers.textContent = '🌫️';
+
+  if (score < -2) document.body.classList.add('degraded');
+  else document.body.classList.remove('degraded');
+  if (score >= 3) document.body.classList.add('healthy');
+  else document.body.classList.remove('healthy');
+}
+
+// ─── SECTION 1: PARK ─────────────────────────────
+let trashItems = ['t1','t2','t3','t4'];
+let flowers;
+
+window.addEventListener('DOMContentLoaded', () => {
+  flowers = document.querySelectorAll('.flower');
+  initClassroom();
+});
+
+function throwTrash() {
+  if (trashCount >= trashItems.length) return;
+  const item = document.getElementById(trashItems[trashCount]);
+  if (item) item.classList.add('show');
+
+  // Wilt a flower
+  if (trashCount < flowers.length) {
+    flowers[trashCount].style.opacity = '0.3';
+    flowers[trashCount].style.transform = 'scale(0.6) rotate(-15deg)';
+    flowers[trashCount].style.filter = 'saturate(0.3)';
+  }
+
+  trashCount++;
+  updateScore(-1);
+
+  if (trashCount >= 3) {
+    document.getElementById('park-scene').style.filter = 'saturate(0.5) brightness(0.9)';
+    document.getElementById('msg-1').classList.add('visible');
+    document.getElementById('trash-btn').style.display = 'none';
+    document.getElementById('clean-btn').style.display = 'inline-flex';
+  }
+}
+
+function cleanPark() {
+  trashItems.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('show');
+  });
+  trashCount = 0;
+  flowers.forEach(f => {
+    f.style.opacity = '1';
+    f.style.transform = '';
+    f.style.filter = '';
+  });
+  document.getElementById('park-scene').style.filter = '';
+  document.getElementById('clean-btn').style.display = 'none';
+  document.getElementById('trash-btn').style.display = 'inline-flex';
+  updateScore(3, true);
+}
+
+// ─── SECTION 2: CLASSROOM ─────────────────────────
+let seats = Array(15).fill('present');
+
+function initClassroom() {
+  renderClassroom();
+}
+
+function renderClassroom() {
+  const container = document.getElementById('classroom-scene');
+  container.innerHTML = '';
+  const emojis = ['🧑','👩','🧔','👧','🧓','👱','🧕','👦','🙋','🙍','👶','🧑‍🎓','👩‍🎓','🧑‍🏫','👩‍🏫'];
+  seats.forEach((s, i) => {
+    const seat = document.createElement('div');
+    seat.className = 'seat' + (s === 'absent' ? ' empty' : '');
+    seat.textContent = s === 'present' ? (emojis[i] || '🧑') : '';
+    container.appendChild(seat);
+  });
+}
+
+function titipAbsen() {
+  const presentIdxs = seats.map((s,i) => s === 'present' ? i : -1).filter(i => i >= 0);
+  if (presentIdxs.length <= 4) {
+    document.getElementById('msg-2').classList.add('visible');
+    return;
+  }
+  const pick = presentIdxs[Math.floor(Math.random() * presentIdxs.length)];
+  seats[pick] = 'absent';
+  absenCount++;
+  renderClassroom();
+  updateScore(-1);
+
+  if (absenCount >= 4) {
+    document.getElementById('msg-2').classList.add('visible');
+  }
+}
+
+// ─── SECTION 3: CHAT ──────────────────────────────
+let laughCount = 0;
+
+function ikutTertawa() {
+  laughCount++;
+  const scene = document.getElementById('chat-scene');
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble bubble-right';
+  bubble.textContent = ['Haha iya bener 😂', 'Lucu banget lol 🤣', 'Gila ya dia 😂', 'Hahaha beneran deh 😅'][Math.floor(Math.random()*4)];
+  scene.insertBefore(bubble, scene.querySelector('.character'));
+
+  const char = document.getElementById('lonely-char');
+  char.querySelector('span:first-child').textContent = ['😔','😶','🥺','😞','💔'][Math.min(laughCount-1, 4)];
+
+  if (laughCount >= 2) {
+    char.style.opacity = String(Math.max(0.3, 1 - laughCount * 0.18));
+    char.style.filter = `saturate(${Math.max(0.1, 1 - laughCount * 0.25)})`;
+  }
+  if (laughCount >= 3) {
+    document.getElementById('msg-3').classList.add('visible');
+  }
+  updateScore(-1);
+}
+
+function belaKawan() {
+  const scene = document.getElementById('chat-scene');
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble bubble-right';
+  bubble.style.background = 'linear-gradient(135deg, #c8e6c9, #a5d6a7)';
+  bubble.textContent = '🤝 Stop guys, itu nggak lucu. Dia teman kita.';
+  scene.insertBefore(bubble, scene.querySelector('.character'));
+
+  const char = document.getElementById('lonely-char');
+  char.querySelector('span:first-child').textContent = '😊';
+  char.style.opacity = '1';
+  char.style.filter = '';
+  laughCount = 0;
+  updateScore(3, true);
+  document.getElementById('msg-3').classList.add('visible');
+}
+
+// ─── SECTION 4: SOCIAL MEDIA ──────────────────────
+let shareChain = [];
+
+function shareBerita() {
+  shareCount++;
+  const scene = document.getElementById('social-scene');
+  const names = ['Budi','Sari','Dimas','Lina','Rini','Eko','Putri','Andre'];
+  const card = document.createElement('div');
+  card.className = 'post-card spreading';
+  card.innerHTML = `🔄 <strong>${names[shareCount % names.length]}</strong> menshare ke ${Math.floor(Math.random()*50+20)} orang<br><span style="color:var(--text-light);font-size:0.72rem">📊 ${shareCount * 47} views • ${shareCount} shares</span>`;
+  scene.appendChild(card);
+
+  // Show notification
+  const notif = document.getElementById('notif-badge');
+  notif.textContent = `🔔 ${shareCount * 47}+ views!`;
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 1500);
+
+  updateScore(-1);
+
+  if (shareCount >= 3) {
+    document.getElementById('msg-4').classList.add('visible');
+    document.getElementById('share-btn').textContent = '🛑 Sudah menyebar ke mana-mana...';
+    document.getElementById('share-btn').style.opacity = '0.6';
+  }
+}
+
+// ─── SECTION 5: QUEUE ────────────────────────────
+let serobotCount = 0;
+
+function serobot() {
+  serobotCount++;
+  updateScore(-1);
+
+  // Make everyone unhappy
+  for (let i = 1; i <= 4; i++) {
+    const p = document.getElementById('p' + i);
+    if (p) {
+      p.classList.add('unhappy');
+      if (i <= serobotCount) p.textContent = '😤';
+    }
+  }
+
+  if (serobotCount >= 2) {
+    document.getElementById('msg-5').classList.add('visible');
+  }
+}
+
+function antrianBareng() {
+  updateScore(2, true);
+  for (let i = 0; i <= 4; i++) {
+    const p = document.getElementById('p' + i);
+    if (p) {
+      p.classList.remove('unhappy', 'angry');
+      const emojis = ['🧑','👩','🧔','👧','🧓'];
+      p.textContent = emojis[i];
+    }
+  }
+  serobotCount = 0;
+  document.getElementById('msg-5').classList.add('visible');
+}
+
+// ─── SECTION 6: LIGHTS ───────────────────────────
+function toggleLight(idx) {
+  lightsOn[idx] = !lightsOn[idx];
+  const items = document.querySelectorAll('.light-item');
+  items[idx].classList.toggle('on', lightsOn[idx]);
+
+  const totalOn = lightsOn.filter(Boolean).length;
+  const energy = 100 - (totalOn * 25);
+  const bar = document.getElementById('energy-bar');
+  bar.style.width = energy + '%';
+  bar.className = 'energy-bar' + (energy <= 50 ? ' low' : '');
+
+  const earth = document.getElementById('earth-emoji');
+  if (totalOn >= 3) {
+    earth.classList.add('tired');
+    earth.textContent = '😢';
+    document.getElementById('msg-6').classList.add('visible');
+    updateScore(-1);
+  } else if (totalOn === 0) {
+    earth.classList.remove('tired');
+    earth.textContent = '🌍';
+    updateScore(1, true);
+  } else {
+    earth.classList.remove('tired');
+    earth.textContent = '🌏';
+  }
+}
+
+// ─── REFLECTION VALUES ────────────────────────────
+function animateValueBars() {
+  document.querySelectorAll('.value-bar').forEach(bar => {
+    const w = bar.getAttribute('data-width');
+    setTimeout(() => bar.style.width = w + '%', 100);
+  });
+}
+
+// ─── RESET ────────────────────────────────────────
+function resetAll() {
+  score = 0; trashCount = 0; absenCount = 0; shareCount = 0;
+  lightsOn = [false, false, false, false];
+  document.getElementById('vibe-score').textContent = '+0';
+  document.querySelector('.vibe-flowers').textContent = '🌸🌸🌸';
+  document.body.classList.remove('degraded', 'healthy');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Reset park
+  trashItems.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('show');
+  });
+  document.querySelectorAll('.flower').forEach(f => {
+    f.style.opacity = '1'; f.style.transform = ''; f.style.filter = '';
+  });
+  document.getElementById('park-scene').style.filter = '';
+  document.getElementById('trash-btn').style.display = 'inline-flex';
+  document.getElementById('clean-btn').style.display = 'none';
+
+  // Reset classroom
+  seats = Array(15).fill('present');
+  renderClassroom();
+
+  // Reset lights
+  document.querySelectorAll('.light-item').forEach(el => el.classList.remove('on'));
+  document.getElementById('energy-bar').style.width = '100%';
+  document.getElementById('energy-bar').className = 'energy-bar';
+  document.getElementById('earth-emoji').textContent = '🌍';
+  document.getElementById('earth-emoji').classList.remove('tired');
+
+  // Reset queue
+  ['🧑','👩','🧔','👧','🧓'].forEach((e, i) => {
+    const p = document.getElementById('p' + i);
+    if (p) { p.textContent = e; p.classList.remove('unhappy', 'angry'); }
+  });
+
+  // Reset messages
+  document.querySelectorAll('.story-message').forEach(m => m.classList.remove('visible'));
+
+  // Reset share
+  shareCount = 0;
+  const sb = document.getElementById('share-btn');
+  if (sb) { sb.textContent = '📤 Share Sekarang!'; sb.style.opacity = '1'; }
+  const scene4 = document.getElementById('social-scene');
+  if (scene4) scene4.innerHTML = `<div class="post-card" id="original-post">📰 <strong>BREAKING:</strong> "Berita mengejutkan yang belum terverifikasi — tapi banyak yang langsung share!"<div style="margin-top:6px; color:var(--pink-rose); font-size:0.72rem">⚠️ Sumber tidak jelas</div></div>`;
+
+  // Reset char
+  const char = document.getElementById('lonely-char');
+  if (char) { char.style.opacity = '1'; char.style.filter = ''; char.querySelector('span:first-child').textContent = '🙂'; }
+  laughCount = 0;
+}
+
+// ─── PARALLAX BLOBS ───────────────────────────────
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  document.querySelector('.blob-1').style.transform = `translate(${sy * 0.03}px, ${sy * -0.05}px)`;
+  document.querySelector('.blob-2').style.transform = `translate(${sy * -0.04}px, ${sy * 0.03}px)`;
+});
+</script>
+</body>
+</html>
